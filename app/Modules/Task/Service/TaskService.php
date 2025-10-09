@@ -54,7 +54,7 @@ readonly class TaskService
         $this->taskRepository->save($task);
 
         if ($task->isHighPriority()) {
-            dispatch(new SendTaskNotificationJob($task->id, NotificationType::taskAssigned->value));
+            dispatch(new SendTaskNotificationJob($task->id, NotificationType::taskAssigned));
         }
 
         return $task;
@@ -77,7 +77,7 @@ readonly class TaskService
 
         $this->taskRepository->save($task);
 
-        dispatch(new SendTaskNotificationJob($task->id, NotificationType::statusChanged->value));
+        dispatch(new SendTaskNotificationJob($task->id, NotificationType::statusChanged));
 
         return $task;
     }

@@ -48,8 +48,6 @@ class TaskRepository
             $query->where('user_id', $dto->getUserId());
         }
 
-//        dd($query->toSql());
-
         return $query->paginate(perPage: $dto->getPerPage(), page: $dto->getCurrentPage());
     }
 }

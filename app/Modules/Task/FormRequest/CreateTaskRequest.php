@@ -19,27 +19,26 @@ class CreateTaskRequest extends FormRequest
 {
     public function rules(): array
     {
-//        return [
-//            'title'       => 'required|string|max:255',
-//            'description' => 'nullable|string',
-//            'user_id'     => 'nullable|integer|exists:users,id',
-//            'priority'    => 'nullable',
-//        ];
+        return [
+            'title'       => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'user_id'     => 'nullable|integer|exists:users,id',
+            'priority'    => 'nullable',
+        ];
     }
 
     protected function passedValidation(): void
     {
-//        $this->replace([
-//            'title'       => $this->title,
-//            'description' => $this->description,
-//            'user_id'     => $this->user_id !== null ? (int)$this->user_id : null,
-//            'priority'    => $this->priority ?? TaskPriority::normal->value,
-//        ]);
+        $this->replace([
+            'title'       => $this->title,
+            'description' => $this->description,
+            'user_id'     => $this->user_id !== null ? (int)$this->user_id : null,
+            'priority'    => $this->priority ?? TaskPriority::normal->value,
+        ]);
     }
 
     public function toDto(): CreateTaskDto
     {
-        dd($this->toArray());
         $this->validate([
             'priority' => [Rule::enum(TaskPriority::class)],
         ]);

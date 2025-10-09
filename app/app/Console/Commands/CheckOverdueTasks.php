@@ -36,7 +36,7 @@ class CheckOverdueTasks extends Command
                 'created_at' => now(),
             ]);
 
-            dispatch(new SendTaskNotificationJob($task->id, NotificationType::overdue->value));
+            dispatch(new SendTaskNotificationJob($task->id, NotificationType::overdue));
             $count++;
         }
 

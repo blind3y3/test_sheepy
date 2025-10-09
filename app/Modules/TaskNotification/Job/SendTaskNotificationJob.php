@@ -12,6 +12,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Modules\Task\Model\Task;
+use Modules\TaskNotification\Enum\NotificationType;
 use Modules\TaskNotification\Model\TaskNotification;
 use Modules\User\Enum\UserPosition;
 
@@ -21,7 +22,7 @@ class SendTaskNotificationJob implements ShouldQueue
 
     public function __construct(
         public int $taskId,
-        public string $type
+        public NotificationType $type
     ) {
     }
 
@@ -35,11 +36,11 @@ class SendTaskNotificationJob implements ShouldQueue
             TaskNotification::create([
                 'user_id'    => $manager->id,
                 'task_id'    => $this->taskId,
-                'message'    => "Task $this->type: $task->title",
+                'message'    => "Task {$this->type->value}: $task->title",
                 'created_at' => now(),
             ]);
         }
 
-        Log::info("[QUEUE]Notification sent for task $this->taskId, type: $this->type");
+        Log::info("[QUEUE]Notification sent for task $this->taskId, type: {$this->type->value}");
     }
 }
